@@ -46,7 +46,7 @@ Almacenan las observaciones reales:
 - series temporales (CTD, sensores ambientales, etc.)
 - imágenes y otros ficheros
 
-Los datos solo pueden cargarse una vez existen los metadatos correspondientes.
+> Los datos solo pueden cargarse una vez existen los metadatos correspondientes.
 
 ## Flujo general de trabajo
 
@@ -56,5 +56,5 @@ El flujo correcto y recomendado es siempre el siguiente:
 3. Cargar los datos (observaciones o ficheros)
 4. Verificar que los datos están accesibles
 
-**Nunca se deben cargar datos sin haber registrado antes los metadatos.**
+> Nunca se deben cargar datos sin haber registrado antes los metadatos.
 
