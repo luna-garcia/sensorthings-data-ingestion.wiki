@@ -10,7 +10,7 @@ El sistema permite:
 * Cargar datos observacionales (series temporales, imágenes, ficheros)
 * Mantener el contexto científico y operativo de los datos (campañas, inmersiones, recursos)
 
-La infraestructura está pensada para trabajar con datos oceanográficos y ambientales, pero el modelo es extensible a otros contextos.
+> La infraestructura está pensada para trabajar con datos oceanográficos y ambientales, pero el modelo es extensible a otros contextos.
 
 
 ## ¿Por qué existe esta documentación?
@@ -24,7 +24,7 @@ En concreto, esta documentación busca:
 - Asegurar que los datos se puedan seguir subiendo aunque cambie el personal
 - Reducir errores en la carga de datos y metadatos
 
-Esta wiki debe entenderse como un manual operativo, no como un documento teórico.
+> Esta wiki debe entenderse como un manual operativo, no como un documento teórico.
 
 ## Estructura general del sistema
 El sistema se divide en dos grandes bloques, que están relacionados pero cumplen funciones distintas:
