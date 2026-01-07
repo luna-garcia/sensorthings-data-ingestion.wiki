@@ -1,83 +1,81 @@
-# Metadatos-MMAPI
+# Metadata-MMAPI
 ***
-## Visión general del modelo de metadatos
+## Overview of the metadata model
 
 ![Diagrama del modelo de metadatos MMAPI](https://github.com/user-attachments/assets/e6b2bddc-d049-49db-b3f1-12447657e9da)
 
-El diagrama anterior representa el modelo de metadatos utilizado en MMAPI y las relaciones principales entre sus entidades.
+The diagram above represents the metadata model used in MMAPI and the main relationships between its entities.
 
-El modelo cubre distintos aspectos del sistema, entre ellos:
+The model covers different aspects of the system, including the instrumental description (sensors, variables, units), the spatial organization (stations and locations), and the operational context (resources, operations, and activities).
 
-- la descripción instrumental (sensores, variables, unidades),
-- la organización espacial (estaciones y localizaciones),
-- y el contexto operativo (recursos, operaciones y actividades).
+The purpose of the diagram is to provide a global overview of the model, not to describe each entity in detail.
 
-El objetivo del diagrama es ofrecer una **visión global del modelo**, no describir cada entidad en detalle.
-
-> A partir de este punto, la sección se centra únicamente en los elementos relevantes para el flujo de ingestión de datos, en particular **las operaciones y las actividades**.
+> From this point onwards, the section focuses exclusively on the elements that are relevant to the data ingestion workflow, **in particular operations and activities.**
 
 
-## Alcance de esta sección
-Esta sección no pretende describir en detalle el modelo completo de metadatos de MMAPI.
+## Scope of this section
+This section does not aim to describe the complete MMAPI metadata model in detail.
+It focuses exclusively on the use of MMAPI within the operational data ingestion workflow, specifically:
 
-Aquí se describe únicamente el **uso de MMAPI en el flujo operativo de ingestión de datos**, centrándose en:
+* operations
+* activities
+* their relationship with data
+* the steps required before proceeding to data ingestion
 
-* operaciones
-* actividades
-* su relación con los datos
-* los pasos necesarios antes de pasar a la carga de datos
+> MMAPI does not store observational data; it defines the structure, relationships, and context in which those data will later exist in SensorThings.
 
-> MMAPI no almacena datos observacionales, sino que define la estructura, las relaciones y el contexto en el que esos datos existirán posteriormente en SensorThings.
+## Operations and activities in MMAPI
 
-## Operaciones y actividades en MMAPI
+In the model used, operations and activities are not equivalent and serve different purposes.
 
-En el modelo utilizado, **las operaciones y las actividades no son equivalentes** y cumplen funciones distintas.
+### Operations
+Operations represent a **general framework** within which actions related to data acquisition take place, for example:
 
-### Operaciones
+- campaigns  
+- projects  
+- specific working periods  
 
-Las operaciones representan un **marco general** en el que se desarrollan acciones relacionadas con la adquisición de datos, por ejemplo:
+> It is not mandatory for an operation to have associated activities.
 
-- campañas  
-- proyectos  
-- periodos de trabajo concretos  
-
-> No es obligatorio que una operación tenga actividades asociadas.
-
-Esto permite:
-
-- registrar campañas incompletas  
-- documentar operaciones históricas  
-- mantener coherencia temporal y organizativa aunque no se disponga de toda la información  
+This allows registering incomplete campaigns, documenting historical operations, and maintaining temporal and organizational consistency even when complete information is not available.
 
 
-### Actividades
+### Activities
 
-Las actividades representan **acciones concretas** realizadas dentro de una operación, por ejemplo:
+Activities represent **specific actions** carried out within an operation, for example:
 
-- despliegue de un instrumento  
-- recuperación de un sensor  
+- deployment of an instrument  
+- recovery of a sensor 
 
-Una operación puede:
+An operation may have:
 
-- no tener ninguna actividad  
-- tener una o varias actividades asociadas  
+-  no associated activities 
+- one or multiple associated activities  
 
-> El registro detallado de actividades se describe en una guía específica y no se desarrolla en esta documentación.
+## Metadata file generation
+Before loading metadata into MMAPI, it is necessary to generate the metadata files that describe the structure of the system (stations, sensors, operations, activities, etc.).
 
+These files define, in a declarative way, which entities exist and how they are related to each other, and they constitute the basis for the subsequent loading of metadata and data.
 
-## Carga de metadatos y paso a SensorThings
+The generation of these files follows the model and conventions defined in the project’s data infrastructure, as described in the following reference repository:
+> https://github.com/obsea-upc/open-data-infrastructure
 
-Una vez definidas las operaciones (y las actividades, si procede), los metadatos deben cargarse en el sistema antes de pasar a la ingestión de datos.
+This documentation does not go into the details of how each file is generated, as this process may vary depending on the type of campaign, sensor, or operation.
+Once these files have been generated, the next step is to load the metadata into MMAPI using the provided tools.
 
-> Antes de ejecutar cualquier comando relacionado con MMAPI es imprescindible que los servicios del sistema estén levantados.
+##Metadata loading and transition to SensorThings
+
+Once operations (and activities, if applicable) have been defined, metadata must be loaded into the system before proceeding with data ingestion.
+
+> Before executing any MMAPI-related command, it is mandatory that the system services are running.
 >
-> En particular, debe haberse ejecutado previamente:
+> In particular, must have been executed beforehand:
 >
 > ```bash
 > odi up
 > ```
 >
-> Sin los servicios activos, los comandos de carga y exportación de metadatos no funcionarán.
+> Without the services running, metadata loading and export commands will not work.
 
 
 ### Carga de todos los metadatos
