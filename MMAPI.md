@@ -60,10 +60,9 @@ These files define, in a declarative way, which entities exist and how they are 
 The generation of these files follows the model and conventions defined in the project’s data infrastructure, as described in the following reference repository:
 > https://github.com/obsea-upc/open-data-infrastructure
 
-This documentation does not go into the details of how each file is generated, as this process may vary depending on the type of campaign, sensor, or operation.
 Once these files have been generated, the next step is to load the metadata into MMAPI using the provided tools.
 
-##Metadata loading and transition to SensorThings
+## Metadata loading and transition to SensorThings
 
 Once operations (and activities, if applicable) have been defined, metadata must be loaded into the system before proceeding with data ingestion.
 
@@ -78,26 +77,26 @@ Once operations (and activities, if applicable) have been defined, metadata must
 > Without the services running, metadata loading and export commands will not work.
 
 
-### Carga de todos los metadatos
+### Loading all metadata
+The following command is used to load or update all metadata defined in MMAPI:
 
 ```bash
 ./metadata_manager.py --put 
 ```
 
 
-### Exportación de metadatos a SensorThings
+### Exporting metadata to SensorThings
+Once metadata have been loaded into MMAPI, they must be exported to SensorThings so that the data structure becomes available for observation ingestion.
 
-Una vez cargados los metadatos en MMAPI, es necesario exportarlos a SensorThings para que la estructura de datos quede disponible para la ingestión de observaciones.
+This process creates or updates the required entities in SensorThings (Things, Sensors, Datastreams, etc.) based on the metadata defined in MMAPI.
 
-Este proceso crea o actualiza en SensorThings las entidades necesarias (Things, Sensors, Datastreams, etc.) a partir de los metadatos definidos en MMAPI.
-
-Para realizar la exportación se utiliza el siguiente comando:
+To perform the export, the following command is used:
 
 ```bash
 ./metadata_to_sensorthings.py
 ```
-> Este paso es obligatorio y debe ejecutarse siempre después de:
+> This step is mandatory and must always be executed after running 
 > ```bash
 >./metadata_manager.py --put
 > ```
->
+>and before proceeding with observational data ingestion.
