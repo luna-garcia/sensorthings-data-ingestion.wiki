@@ -16,7 +16,7 @@ In this model:
 
 - **sensors** and **observed properties** are grouped into **datastreams**,
 - **datastreams** contain **observations**,
-- each observation is associated with a **timestamp** and a** Feature of Interest**
+- each observation is associated with a **timestamp** and a **Feature of Interest**
 - observations are ultimately stored in the database (TimescaleDB).
 
 The purpose of this diagram is to provide a global overview of how data are structured once they are ingested, not to describe each entity of the SensorThings standard in detail.
@@ -29,7 +29,8 @@ The purpose of this diagram is to provide a global overview of how data are stru
 Before loading any data, **all** of the following requirements must be met:
 
 1. Metadata have been defined in MMAPI.
-2.Metadata have been loaded using:
+
+2. Metadata have been loaded using:
 ```bash
    ./metadata_manager.py --put
 ```
