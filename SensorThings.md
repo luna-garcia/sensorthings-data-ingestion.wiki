@@ -158,24 +158,21 @@ Examples of such situations include:
 > These operations are **irreversible** and must be performed with **extreme caution**.
 
 ### Deleting observations associated with a datastream
-Before deleting a datastream, all observations associated with that datastream must be deleted first.
+Before deleting a `datastream`, all observations associated with that datastream must be deleted first.
 Example of deleting observations associated with a specific datastream:
-```bash
-BEGIN;
+```sql
 DELETE FROM public."OBSERVATIONS"
-WHERE "DATASTREAM_ID" = 456;
-COMMIT;
+WHERE "DATASTREAM_ID" = 456 AND 
+"PHENOMENON_TIME_START" BETWEEN '2024-01-12T00:00:00Z' AND '2024-01-16T04:36:45Z';
 ```
 > The value 456 corresponds to the identifier of the affected datastream and must be verified beforehand.
 
 ### Deleting datastreams
 Once the observations have been deleted, the corresponding datastream can be removed.
 Example of deleting a single datastream:
-```bash
-BEGIN;
+```sql
  DELETE FROM public."DATASTREAMS"
  WHERE "ID" = 501;
- COMMIT;
 ```
 
 ## Common errors and troubleshooting
