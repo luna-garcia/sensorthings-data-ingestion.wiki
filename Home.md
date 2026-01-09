@@ -13,11 +13,10 @@ The system enables:
 > The infrastructure is designed to work with oceanographic and environmental data, but the underlying model is extensible to other contexts.
 
 ## Documentation structure
-
-- [Metadata – MMAPI](Metadata-MMAPI)
-- [Data ingestion – SensorThings](Data–SensorThings)
-- [SensorThings – Queries](SensorThings---Queries)
-- [SensorThings – Database restore](SensorThings---Database-restore)
+- [Metadata – MMAPI](MMAPI)
+- [Data ingestion – SensorThings](SensorThings)
+- [SensorThings – Queries](Quick-SQL-Queries)
+- [SensorThings – Database restore](Database‐restore)
 
 ## Why does this documentation exist?
 
