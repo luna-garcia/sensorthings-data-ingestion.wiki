@@ -159,22 +159,59 @@ Examples of such situations include:
 > These operations are **irreversible** and must be performed with **extreme caution**.
 
 ### Deleting observations associated with a datastream
-Before deleting a `datastream`, all observations associated with that datastream must be deleted first.
-Example of deleting observations associated with a specific datastream:
-```sql
-DELETE FROM public."OBSERVATIONS"
-WHERE "DATASTREAM_ID" = 456 AND 
-"PHENOMENON_TIME_START" BETWEEN '2024-01-12T00:00:00Z' AND '2024-01-16T04:36:45Z';
-```
-> The value 456 corresponds to the identifier of the affected datastream and must be verified beforehand.
 
-### Deleting datastreams
-Once the observations have been deleted, the corresponding datastream can be removed.
-Example of deleting a single datastream:
+Before deleting a `datastream`, **all observations associated with that datastream must be deleted first**.
+Otherwise, the deletion will fail due to foreign key constraints.
+
+#### 1) Identify the datastream ID
+
+First, identify the `datastream_id` associated with a given sensor
+(and optionally filter later by station or observed property):
+
 ```sql
- DELETE FROM public."DATASTREAMS"
- WHERE "ID" = 501;
+SELECT *
+FROM "DATASTREAMS"
+WHERE
+  "SENSOR_ID" = (
+    SELECT "ID"
+    FROM "SENSORS"
+    WHERE "NAME" = 'SENSOR_NAME'
+  );
 ```
+> Use this query to identify the correct `ID` associated with the datastream name
+#### 2) Delete observations linked to the datastream
+
+Once the datastream_id is known, delete the observations associated with that datastream.
+
+**ATTENTION**
+* These operations are irreversible.
+* Always verify the datastream_id and time range before executing a DELETE.
+
+Example: deleting aggregated observations from the OBSERVATIONS table
+for a specific datastream and time range: 
+
+```sql
+DELETE FROM "OBSERVATIONS"
+WHERE
+  "DATASTREAM_ID" = 456
+  AND "PHENOMENON_TIME_START"
+      BETWEEN '2024-01-12T00:00:00Z' AND '2024-01-16T04:36:45Z';
+```
+> The value `456` corresponds to the identifier of the affected datastream and must be verified beforehand.
+
+#### Deleting datastreams
+
+Once all associated observations have been deleted, the corresponding datastream
+can be safely removed.
+
+Example: deleting a single datastream:
+
+```sql
+DELETE FROM "DATASTREAMS"
+WHERE "ID" = 501;
+```
+> Deleting a datastream without removing its observations first will fail due to
+database constraints.
 
 ## Common errors and troubleshooting
 
