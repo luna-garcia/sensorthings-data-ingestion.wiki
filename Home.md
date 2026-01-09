@@ -12,6 +12,12 @@ The system enables:
 
 > The infrastructure is designed to work with oceanographic and environmental data, but the underlying model is extensible to other contexts.
 
+## Documentation structure
+
+- [Metadata – MMAPI](Metadata-MMAPI)
+- [Data ingestion – SensorThings](Data–SensorThings)
+- [SensorThings – Queries](SensorThings---Queries)
+- [SensorThings – Database restore](SensorThings---Database-restore)
 
 ## Why does this documentation exist?
 
@@ -30,12 +36,12 @@ Specifically, this documentation aims to:
 ## General system structure
 The system is divided into two main blocks, which are related but fulfill different roles:
 
-**Metadata (MMAPI)**:
+**Metadata (MMAPI)**
 
 Metadata defines what exists in the system before any data is ingested. Among other elements, the following are registered:
 
 - stations
-- sensores
+- sensors
 - variables and units
 - resources
 - operations, activities, and dives
