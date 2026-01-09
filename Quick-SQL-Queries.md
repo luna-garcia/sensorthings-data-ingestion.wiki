@@ -173,15 +173,11 @@ ORDER BY 1;
 ```
 ## Quick tips
 ```sql
-SELECT "ID", "NAME", "PROPERTIES"
+SELECT *
 FROM "DATASTREAMS"
 WHERE
   "SENSOR_ID" = (SELECT "ID" FROM "SENSORS" WHERE "NAME" = 'SENSOR_NAME');
 ```
-
-> If a filter on `"PROPERTIES"` fails, check:
-> * the column name is `"PROPERTIES"` (uppercase)
-> * the JSON key exists
 
 ## Performance and safety notes
 
