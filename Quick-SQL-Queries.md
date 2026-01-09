@@ -27,11 +27,16 @@ The table to query depends on the **type of data** stored in the datastream:
 - **`profiles`**  
   Vertical profiles or multi-value observations per timestamp (e.g. ADCP/AWAC profiles),
   where each timestamp contains multiple depth–value pairs.
-
 - **`detections`**  
   Full detection results from cameras or AI pipelines (e.g. object/species detections),
   stored as one row per detection.
 
+> **Note**  
+> In this system, full data are stored in `timeseries` and `profiles`,
+> while **aggregated (averaged) data** from **time series** and **profiles** are stored
+> in the **`OBSERVATIONS`** table.
+>
+> See: https://github.com/obsea-upc/mmapi?tab=readme-ov-file#metadata-api-data-types 
 ## What you need before writing a query
 
 To build a query you need to know:
@@ -98,13 +103,8 @@ WHERE
   AND "timestamp" BETWEEN '2024-12-01T09:08:11.346Z' AND '2026-01-07T09:08:11.347Z'
 ORDER BY 1;
 ```
-> If you get the error `more than one row returned by a subquery used as an expression`, replace `=` with `IN`, e.g.:
->
-> ```sql
-> datastream_id IN (SELECT "ID" FROM "DATASTREAMS" WHERE ...)
-> ```
 
-## Query Example 2 — Profiles (`profiles` table)
+## Query Example 2 — Aggregated profiles (`OBSERVATIONS` table)
 
 In `profiles` there is **no `period` column**.  
 The distinction between `full` and `30min` is done by selecting the correct
@@ -113,6 +113,26 @@ datastream in `"DATASTREAMS"`.
 Example: `CSPD` profiles from `AWAC-SN5931` at `OBSEA`, using the datastream with
 `averagePeriod = 30min`:
 
+```sql
+SELECT *
+  FROM "OBSERVATIONS" 
+WHERE
+   "DATASTREAM_ID" = (
+      SELECT "ID" FROM "DATASTREAMS" WHERE 
+      "SENSOR_ID" = (SELECT "ID" FROM "SENSORS" WHERE "NAME" = 'AWAC-SN5931') AND
+      "THING_ID" = (SELECT "ID" FROM "THINGS" WHERE "NAME" = 'OBSEA') AND
+      "OBS_PROPERTY_ID" = (SELECT "ID" FROM "OBS_PROPERTIES" WHERE "NAME" = 'CSPD') AND
+      "PROPERTIES" ->> 'averagePeriod' = '30min') AND
+     "PHENOMENON_TIME_START" BETWEEN '2024-12-01T09:08:11.346Z' AND '2026-01-07T09:08:11.347Z'
+
+ORDER BY 1;
+
+```
+> **NOTES**
+> - Aggregated profile data are stored in the `OBSERVATIONS` table.
+> - Time information is provided through `PHENOMENON_TIME_START` and `PHENOMENON_TIME_END`.
+
+## Query Example 3 — Profiles (`profiles` table)
 ```sql
 SELECT *
 FROM profiles
@@ -124,16 +144,14 @@ WHERE
       "SENSOR_ID" = (SELECT "ID" FROM "SENSORS" WHERE "NAME" = 'AWAC-SN5931')
       AND "THING_ID" = (SELECT "ID" FROM "THINGS" WHERE "NAME" = 'OBSEA')
       AND "OBS_PROPERTY_ID" = (SELECT "ID" FROM "OBS_PROPERTIES" WHERE "NAME" = 'CSPD')
-      AND "PROPERTIES" ->> 'averagePeriod' = '30min'
   )
-  AND "timestamp" BETWEEN '2024-12-01T09:08:11.346Z' AND '2026-01-07T09:08:11.347Z'
+  AND "timestamp" BETWEEN '2024-12-01T09:08:11.346Z'
+                        AND '2026-01-07T09:08:11.347Z'
 ORDER BY 1;
 ```
-> **NOTES**
-> - `profiles` typically contains: `timestamp`, `depth`, `value`, `qc_flag`, `datastream_id`.
-> - To query the **full** profiles, remove the `averagePeriod` filter.
 
-## Query Example 3 — Detections (`detections` table)
+
+## Query Example 4 — Detections (`detections` table)
 
 Query detections for a camera sensor over a time range.
 Because multiple datastreams may exist (different classes/species/pipelines),
