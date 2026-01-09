@@ -84,7 +84,7 @@ In this schema, many core tables use quoted uppercase column names:
 In hypertables (`timeseries`, `profiles`, `detections`) columns are usually lowercase:
 - `datastream_id`, `timestamp`, etc.
 
-## Query Example 1 — Timeseries (`timeseries` table)
+# Query Example 1 — Timeseries (`timeseries` table)
 
 Typical query for a time series (e.g. pressure `PRES` from a sensor at a station):
 
@@ -104,7 +104,7 @@ WHERE
 ORDER BY 1;
 ```
 
-## Query Example 2 — Aggregated profiles (`OBSERVATIONS` table)
+# Query Example 2 — Aggregated profiles (`OBSERVATIONS` table)
 
 In `profiles` there is **no `period` column**.  
 The distinction between `full` and `30min` is done by selecting the correct
@@ -132,7 +132,7 @@ ORDER BY 1;
 > - Aggregated profile data are stored in the `OBSERVATIONS` table.
 > - Time information is provided through `PHENOMENON_TIME_START` and `PHENOMENON_TIME_END`.
 
-## Query Example 3 — Profiles (`profiles` table)
+# Query Example 3 — Profiles (`profiles` table)
 ```sql
 SELECT *
 FROM profiles
@@ -151,7 +151,7 @@ ORDER BY 1;
 ```
 
 
-## Query Example 4 — Detections (`detections` table)
+# Query Example 4 — Detections (`detections` table)
 
 Query detections for a camera sensor over a time range.
 Because multiple datastreams may exist (different classes/species/pipelines),
