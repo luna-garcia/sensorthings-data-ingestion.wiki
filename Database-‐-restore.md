@@ -42,24 +42,29 @@ sensorthings_20260109_083347.bak
 ```
 
 ### 2) Configure database credentials 
+
 Before executing the restore script, **database credentials must be configured.** 
 The restore script (`sensorthings_restore.sh`) must have the same passwords that are defined in `secrets.env`: 
 
 Example configuration:
-``bash
+
+```bash
 DB_NAME="sensorthings"
 DB_USER="sensorthings"
 DB_HOST="localhost"        # Use the appropriate host (e.g. docker host or server IP)
 DB_PORT="${PGPORT:-5432}"  # Default PostgreSQL port
 DB_PASSWORD="password"     # Set your database password
 ```
+
 > **IMPORTANT** 
 > These values **must be adapted** to your environment before running the script. 
 
 ### 3) Run the restore script Execute the restore script, passing the backup file as argument:
+
 ```bash
 ./sensorthings_restore.sh sensorthings_20260109_083347.bak
 ```
+
 > During execution: 
 > * The database structure and data are restored 
 > * The script will ask for confirmation before proceeding
@@ -76,6 +81,7 @@ After restoring the database, it must be registered again in pgAdmin.
 - Maintenance database: `sensorthings` 
 - Username: `sensorthing` 
 - Password: value from `secrets.env` (`DB_PASSWORD`) 
+
 Click Save.
 
 ![Register database server – Name](https://github.com/user-attachments/assets/0344e529-642b-4907-b089-dcd6d2d2b452)
