@@ -5,8 +5,7 @@ This page describes the procedure to restore the SensorThings database
 
 > **ATTENTION**  
 > Database restore operations are destructive and irreversible.
-> Always verify that you are restoring the correct backup into the correct
-> environment (local vs server).
+> Always verify that you are restoring the correct backup into the correct environment (local vs server).
 
 ## When should a database restore be performed?
 
@@ -44,7 +43,7 @@ sensorthings_20260109_083347.bak
 ### 2) Configure database credentials 
 
 Before executing the restore script, **database credentials must be configured.** 
-The restore script (`sensorthings_restore.sh`) must have the same passwords that are defined in `secrets.env`: 
+The restore script (`sensorthings_restore.sh`) must use the same credentials that are defined in `secrets.env`: 
 
 Example configuration:
 
@@ -59,7 +58,9 @@ DB_PASSWORD="password"     # Set your database password
 > **IMPORTANT** 
 > These values **must be adapted** to your environment before running the script. 
 
-### 3) Run the restore script Execute the restore script, passing the backup file as argument:
+### 3) Run the restore script 
+
+Execute the restore script, passing the backup file as argument:
 
 ```bash
 ./sensorthings_restore.sh sensorthings_20260109_083347.bak
@@ -69,18 +70,21 @@ DB_PASSWORD="password"     # Set your database password
 > * The database structure and data are restored 
 > * The script will ask for confirmation before proceeding
 
- ## Configure pgAdmin 
+## Configure pgAdmin 
 
 After restoring the database, it must be registered again in pgAdmin.
 
-### 1) Register the database server Open pgAdmin and register a new server: 
-- Name: any name you want (e.g. `sensorthings3`) 
-- Go to the Connection tab and set: 
-- Host name/address: your database host (e.g. localhost, Docker IP, or server IP) 
-- Port: 5432 
-- Maintenance database: `sensorthings` 
-- Username: `sensorthing` 
-- Password: value from `secrets.env` (`DB_PASSWORD`) 
+### 1) Register the database server
+ 
+Open pgAdmin and register a new server:
+
+- **Name**: any name you want (e.g. `sensorthings3`)
+- Go to the **Connection** tab and set:
+  - Host name/address: your database host (e.g. localhost, Docker IP, or server IP)
+  - Port: `5432`
+  - Maintenance database: `sensorthings`
+  - Username: `sensorthings`
+  - Password: value from `secrets.env` (`DB_PASSWORD`)
 
 Click Save.
 
