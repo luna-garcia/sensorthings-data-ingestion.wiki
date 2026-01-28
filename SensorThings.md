@@ -144,7 +144,7 @@ In this command:
 * **SENSOR_NAME** dentifies the sensor.
 * **/opt/files/SENSOR_NAME** is the destination path on the file server.
 * **--station** specifies the associated station.
-> The `/opt/files` path is used in this example because the ingestion was performed in a local environment.
+
 
 ## Manual deletion of data in SensorThings (exceptional use)
 In certain situations, it may be necessary to manually delete data directly from the database. This procedure should be considered an exceptional action and should only be used when an error has occurred during data ingestion and there is no alternative through the ingestion scripts.
